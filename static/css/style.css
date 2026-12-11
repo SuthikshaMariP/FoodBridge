@@ -1,0 +1,647 @@
+/* ===================================
+   GLOBAL STYLING
+=================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #203b29;
+    background: #ffffff;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ===================================
+   NAVIGATION
+=================================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 4%;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    color: #27834b;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #344638;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #27834b;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+
+/* ===================================
+   BUTTONS
+=================================== */
+
+.btn-primary {
+    display: inline-block;
+    background: #27834b;
+    color: white;
+    padding: 16px 25px;
+    border-radius: 9px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: #176537;
+}
+
+.btn-outline {
+    display: inline-block;
+    border: 1px solid #27834b;
+    color: #27834b;
+    padding: 15px 25px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+
+/* ===================================
+   HERO SECTION
+=================================== */
+
+.hero {
+    min-height: 700px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 6%;
+    background: linear-gradient(120deg, #e5f5e8, #f8fbf7);
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    line-height: 1.2;
+    margin-bottom: 30px;
+    color: #203b29;
+}
+
+.hero h1 span {
+    color: #27834b;
+}
+
+.hero p {
+    font-size: 21px;
+    color: #718073;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+}
+
+.food-circle {
+    width: 450px;
+    height: 450px;
+    background: #d2ebd9;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.food-card {
+    background: white;
+    width: 310px;
+    padding: 55px 20px;
+    text-align: center;
+    border-radius: 25px;
+}
+
+.food-emoji {
+    font-size: 75px;
+    margin-bottom: 25px;
+}
+
+.food-card h2 {
+    color: #27834b;
+    margin-bottom: 15px;
+}
+
+
+/* ===================================
+   GENERAL SECTIONS
+=================================== */
+
+.section {
+    padding: 80px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 36px;
+    margin-bottom: 25px;
+    color: #27834b;
+}
+
+.section p {
+    color: #718073;
+    line-height: 1.8;
+    max-width: 850px;
+    margin: auto;
+    font-size: 18px;
+}
+
+.how {
+    background: #f4faf5;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.feature-card {
+    background: white;
+    padding: 40px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.feature-card div {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: #27834b;
+    margin-bottom: 15px;
+}
+
+.contact {
+    background: #e5f5e8;
+}
+
+.contact .btn-primary {
+    margin-top: 25px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #203b29;
+    color: white;
+}
+
+
+/* ===================================
+   LOGIN AND REGISTER
+=================================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #e5f5e8, #f8fbf7);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 470px;
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+}
+
+.auth-logo {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #27834b;
+    margin-bottom: 25px;
+}
+
+.auth-container h1 {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #718073;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.auth-container label {
+    display: block;
+    margin: 17px 0 8px;
+    font-weight: bold;
+}
+
+.auth-container input,
+.auth-container select,
+.auth-container textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5e2d7;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fbfdfb;
+}
+
+.auth-container textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.auth-container input:focus,
+.auth-container select:focus,
+.auth-container textarea:focus {
+    outline: 2px solid #b4dfc0;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 15px;
+    background: #27834b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+.auth-btn:hover {
+    background: #176537;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #718073;
+}
+
+.auth-footer a,
+.back-home {
+    color: #27834b;
+    font-weight: bold;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.message {
+    background: #e5f5e8;
+    color: #176537;
+    padding: 13px;
+    border-radius: 7px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+
+/* ===================================
+   DASHBOARD
+=================================== */
+
+.dashboard-page {
+    background: #f4faf5;
+    min-height: 100vh;
+}
+
+.dashboard-nav {
+    background: white;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.dashboard-nav .logo {
+    font-size: 28px;
+}
+
+.logout-btn {
+    background: #27834b;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    margin-left: 15px;
+}
+
+.dashboard-container {
+    padding: 55px 7%;
+}
+
+.dashboard-heading {
+    margin-bottom: 35px;
+}
+
+.dashboard-heading h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.dashboard-heading p {
+    color: #718073;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.stat-card h3 {
+    color: #27834b;
+    font-size: 35px;
+}
+
+.stat-card p {
+    margin-top: 10px;
+}
+
+.role-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+.role-card h2 {
+    color: #27834b;
+    margin-bottom: 15px;
+}
+
+.role-card p {
+    margin: 10px 0;
+}
+
+.dashboard-title {
+    margin: 35px 0 25px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.dashboard-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h3 {
+    color: #27834b;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #718073;
+    margin-bottom: 22px;
+    line-height: 1.6;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    background: #27834b;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+}
+
+.dashboard-message {
+    margin-top: 45px;
+    padding: 35px;
+    text-align: center;
+    background: #e5f5e8;
+    border-radius: 15px;
+}
+
+.dashboard-message h2 {
+    color: #27834b;
+    margin-bottom: 12px;
+}
+
+
+/* ===================================
+   FOOD LISTING
+=================================== */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    padding: 28px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.food-card-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.food-card h2 {
+    color: #27834b;
+    margin-bottom: 20px;
+}
+
+.food-card p {
+    margin: 12px 0;
+    color: #718073;
+    line-height: 1.5;
+}
+
+.claim-btn {
+    width: 100%;
+    padding: 13px;
+    background: #27834b;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.claim-btn:hover {
+    background: #176537;
+}
+
+.donor-note {
+    color: #27834b !important;
+    font-weight: bold;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 60px 20px;
+    color: #718073;
+}
+
+
+/* ===================================
+   TABLE
+=================================== */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 17px;
+    border-bottom: 1px solid #e5eee7;
+    text-align: left;
+}
+
+th {
+    background: #27834b;
+    color: white;
+}
+
+
+/* ===================================
+   RESPONSIVE DESIGN
+=================================== */
+
+@media(max-width: 900px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .feature-grid,
+    .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .food-circle {
+        width: 300px;
+        height: 300px;
+    }
+
+    .food-card {
+        width: 230px;
+    }
+
+    .feature-grid,
+    .food-grid,
+    .dashboard-cards,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-container {
+        padding: 25px;
+    }
+
+}
