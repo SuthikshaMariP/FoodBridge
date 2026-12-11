@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodBridge | Share Food, Spread Hope</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="logo">🍃 FoodBridge</a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#about">About</a>
+        <a href="#how">How It Works</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <div class="nav-buttons">
+
+        {% if session.get('user_id') %}
+
+            <a href="{{ url_for('dashboard') }}" class="btn-outline">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('logout') }}" class="btn-primary">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}" class="btn-outline">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}" class="btn-primary">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Don't Waste Food.<br>
+            <span>Share Hope.</span>
+        </h1>
+
+        <p>
+            Every meal deserves a purpose. FoodBridge connects
+            restaurants, food donors and organizations to reduce
+            food waste and help people in need.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('donate') }}" class="btn-primary">
+                Donate Food
+            </a>
+
+            <a href="{{ url_for('available_food') }}" class="btn-outline">
+                Find Food
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+        <div class="food-circle">
+
+            <div class="food-card">
+
+                <div class="food-emoji">🥗</div>
+
+                <h2>Share a Meal</h2>
+
+                <p>Make someone's day better.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="about section" id="about">
+
+    <h2>About FoodBridge</h2>
+
+    <p>
+        FoodBridge is a food waste reduction platform that connects
+        food donors with NGOs. It helps redistribute surplus food
+        instead of allowing it to go to waste.
+    </p>
+
+</section>
+
+
+<section class="how section" id="how">
+
+    <h2>How It Works</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div>🍱</div>
+            <h3>Donate Food</h3>
+            <p>Restaurants list their surplus food.</p>
+        </div>
+
+        <div class="feature-card">
+            <div>🔍</div>
+            <h3>Find Food</h3>
+            <p>NGOs explore available food donations.</p>
+        </div>
+
+        <div class="feature-card">
+            <div>🤝</div>
+            <h3>Claim Food</h3>
+            <p>Organizations claim available donations.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="contact section" id="contact">
+
+    <h2>Every Meal Matters!</h2>
+
+    <p>Let's work together to reduce food waste.</p>
+
+    <a href="{{ url_for('register') }}" class="btn-primary">
+        Join FoodBridge
+    </a>
+
+</section>
+
+
+<footer>
+
+    <p>© 2026 FoodBridge. Share Food, Spread Hope.</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
