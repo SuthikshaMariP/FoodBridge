@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donate Food | FoodBridge</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="auth-page">
+
+<div class="auth-container donation-container">
+
+    <div class="auth-logo">🍃 FoodBridge</div>
+
+    <h1>Donate Surplus Food</h1>
+
+    <p class="auth-subtitle">
+        Your surplus food can become someone's meal.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Food Name</label>
+
+        <input type="text" name="food_name"
+        placeholder="Example: Vegetable Rice" required>
+
+        <label>Quantity</label>
+
+        <input type="text" name="quantity"
+        placeholder="Example: 20 plates" required>
+
+        <label>Food Category</label>
+
+        <select name="category" required>
+
+            <option value="">Select Category</option>
+            <option value="Cooked Food">Cooked Food</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Bakery">Bakery</option>
+            <option value="Packaged Food">Packaged Food</option>
+
+        </select>
+
+        <label>Preparation Date and Time</label>
+
+        <input type="datetime-local"
+        name="prepared_at" required>
+
+        <label>Pickup Deadline</label>
+
+        <input type="datetime-local"
+        name="pickup_deadline" required>
+
+        <label>Pickup Location</label>
+
+        <input type="text" name="location"
+        placeholder="Enter pickup location" required>
+
+        <label>Additional Information</label>
+
+        <textarea name="notes"
+        placeholder="Enter additional information"></textarea>
+
+        <button type="submit" class="auth-btn">
+            Publish Donation
+        </button>
+
+    </form>
+
+    <a href="{{ url_for('dashboard') }}" class="back-home">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

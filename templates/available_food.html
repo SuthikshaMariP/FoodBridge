@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Food | FoodBridge</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="dashboard-page">
+
+<nav class="dashboard-nav">
+
+    <a href="/" class="logo">🍃 FoodBridge</a>
+
+    <a href="{{ url_for('dashboard') }}" class="logout-btn">
+        Dashboard
+    </a>
+
+</nav>
+
+
+<main class="dashboard-container">
+
+    <div class="dashboard-heading">
+
+        <h1>Available Food Donations</h1>
+
+        <p>
+            Discover surplus food shared by generous donors.
+        </p>
+
+    </div>
+
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+
+    {% if foods %}
+
+        <div class="food-grid">
+
+            {% for food in foods %}
+
+            <div class="food-card">
+
+                <div class="food-card-icon">🍱</div>
+
+                <h2>{{ food['food_name'] }}</h2>
+
+                <p>
+                    <strong>Donor:</strong>
+                    {{ food['donor_name'] }}
+                </p>
+
+                <p>
+                    <strong>Quantity:</strong>
+                    {{ food['quantity'] }}
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    {{ food['category'] }}
+                </p>
+
+                <p>
+                    <strong>Prepared At:</strong>
+                    {{ food['prepared_at'] }}
+                </p>
+
+                <p>
+                    <strong>Pickup Deadline:</strong>
+                    {{ food['pickup_deadline'] }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ food['location'] }}
+                </p>
+
+                {% if food['notes'] %}
+                    <p>{{ food['notes'] }}</p>
+                {% endif %}
+
+                {% if session['role'] == 'ngo' %}
+
+                    <form method="POST"
+                    action="{{ url_for('claim_food', food_id=food['id']) }}"
+                    onsubmit="return confirm('Are you sure you want to claim this food?');">
+
+                        <button type="submit" class="claim-btn">
+                            Claim Food
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p class="donor-note">
+                        Available for NGOs to claim.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+
+            <h2>No Food Available Right Now</h2>
+
+            <p>Please check again later.</p>
+
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

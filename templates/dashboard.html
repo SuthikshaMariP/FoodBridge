@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | FoodBridge</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="dashboard-page">
+
+<nav class="dashboard-nav">
+
+    <a href="/" class="logo">🍃 FoodBridge</a>
+
+    <div>
+        Welcome, {{ session['name'] }}!
+
+        <a href="{{ url_for('logout') }}" class="logout-btn">
+            Logout
+        </a>
+    </div>
+
+</nav>
+
+
+<main class="dashboard-container">
+
+    <div class="dashboard-heading">
+
+        <h1>Welcome to Your Dashboard!</h1>
+
+        <p>
+            Your contribution makes a difference.
+        </p>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>{{ total }}</h3>
+            <p>
+                {% if session['role'] == 'donor' %}
+                    Total Donations
+                {% else %}
+                    Claimed Donations
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ available }}</h3>
+            <p>Available Food</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ claimed }}</h3>
+            <p>Claimed Food</p>
+        </div>
+
+    </div>
+
+
+    <div class="role-card">
+
+        <h2>Your Account</h2>
+
+        <p><strong>Name:</strong> {{ session['name'] }}</p>
+
+        <p><strong>Role:</strong> {{ session['role']|upper }}</p>
+
+    </div>
+
+
+    {% if session['role'] == 'donor' %}
+
+        <h2 class="dashboard-title">Food Donor Activities</h2>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">🍱</div>
+                <h3>Donate Food</h3>
+                <p>Share your surplus food.</p>
+
+                <a href="{{ url_for('donate') }}">
+                    Donate Now
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📋</div>
+                <h3>Available Food</h3>
+                <p>Explore food listings.</p>
+
+                <a href="{{ url_for('available_food') }}">
+                    View Food
+                </a>
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <h2 class="dashboard-title">NGO Activities</h2>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">🥗</div>
+                <h3>Find Available Food</h3>
+                <p>Discover food donations.</p>
+
+                <a href="{{ url_for('available_food') }}">
+                    Find Food
+                </a>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <h2 class="dashboard-title">My Food Activity</h2>
+
+    {% if donations %}
+
+        <div class="table-container">
+
+            <table>
+
+                <tr>
+                    <th>Food</th>
+                    <th>Quantity</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for food in donations %}
+
+                <tr>
+                    <td>{{ food['food_name'] }}</td>
+                    <td>{{ food['quantity'] }}</td>
+                    <td>{{ food['location'] }}</td>
+                    <td>{{ food['status'] }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <p class="empty-message">
+            No food activity yet. Start making a difference!
+        </p>
+
+    {% endif %}
+
+
+    <div class="dashboard-message">
+
+        <h2>Every Meal Matters! ❤️</h2>
+
+        <p>
+            Thank you for being part of FoodBridge.
+        </p>
+
+    </div>
+
+</main>
+
+</body>
+</html>

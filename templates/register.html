@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | FoodBridge</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="auth-page">
+
+<div class="auth-container">
+
+    <div class="auth-logo">🍃 FoodBridge</div>
+
+    <h1>Create Account</h1>
+
+    <p class="auth-subtitle">
+        Join us in reducing food waste.
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Full Name</label>
+
+        <input type="text" name="name"
+        placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+
+        <input type="email" name="email"
+        placeholder="Enter your email" required>
+
+        <label>Password</label>
+
+        <input type="password" name="password"
+        placeholder="Minimum 8 characters"
+        minlength="8" required>
+
+        <label>Account Type</label>
+
+        <select name="role" required>
+
+            <option value="">Select account type</option>
+
+            <option value="donor">Food Donor</option>
+
+            <option value="ngo">NGO</option>
+
+        </select>
+
+        <button type="submit" class="auth-btn">
+            Create Account
+        </button>
+
+    </form>
+
+    <p class="auth-footer">
+        Already registered?
+        <a href="{{ url_for('login') }}">Login</a>
+    </p>
+
+    <a href="/" class="back-home">← Back to Home</a>
+
+</div>
+
+</body>
+</html>
